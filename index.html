@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Call Alex</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:50px;
+    background:#f9fafb;
+}
+
+.call-box{
+    max-width:400px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    background:white;
+}
+
+.call-btn{
+    display:inline-block;
+    padding:14px 20px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="call-box">
+    <h2>Alex. Pastuch</h2>
+    <p id="desktopText">Click below to call</p>
+    <a id="callLink" class="call-btn" href="#">📞 Call</a>
+</div>
+
+<script>
+const phone = "+40743936356";
+const callLink = document.getElementById("callLink");
+const desktopText = document.getElementById("desktopText");
+
+function isMobile(){
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
+if(isMobile()){
+    window.location.href = "tel:" + phone;
+}else{
+    desktopText.innerHTML = phone;
+    callLink.href = "tel:" + phone;
+}
+</script>
+
+</body>
+</html>
